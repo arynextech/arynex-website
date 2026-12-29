@@ -1,4 +1,5 @@
 import aryanJhaPhoto from '../assets/founders/aryan-jha.jpg'
+import ayushTiwariPhoto from '../assets/founders/ayush-tiwari.jpg'
 
 // ============================================================================
 // FOUNDERS DATA (Single Source of Truth)
@@ -28,7 +29,7 @@ export const foundersData = [
     fullName: 'Ayush Tiwari',
     designation: 'Co-Founder & CTO',
     bio: '[ADD APPROVED CO-FOUNDER BIO]',
-    photoUrl: '', // Add Ayush Tiwari's approved profile photo URL or imported asset here
-    linkedin: '', // Add Ayush Tiwari's approved LinkedIn URL here
+    photoUrl: ayushTiwariPhoto,
+    linkedin: 'https://www.linkedin.com/in/ayushuvitiwari',
   },
 ]
