@@ -22,7 +22,7 @@ export const siteConfig = {
     linkedin: 'https://www.linkedin.com/company/arynex-tech/',
     github: 'https://github.com',
     twitter: 'https://x.com',
-    instagram: 'https://instagram.com',
+    instagram: 'https://www.instagram.com/arynextech/',
   },
   copyright: `© ${new Date().getFullYear()} ARYNEX TECHNOLOGIES. All rights reserved.`,
 }
