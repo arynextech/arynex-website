@@ -121,14 +121,14 @@ export default function About() {
         id="founders"
         className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60 bg-[#070b16]/60 scroll-mt-20"
       >
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <SectionHeader
             eyebrow={foundersSectionData.subheading}
             title={foundersSectionData.heading}
             description={foundersSectionData.description}
           />
 
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
             {foundersData.map((founder, idx) => (
               <FounderCard key={founder.id} founder={founder} index={idx} />
             ))}

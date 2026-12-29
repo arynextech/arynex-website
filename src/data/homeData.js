@@ -49,14 +49,19 @@ export const whyChooseUsData = [
 export const technologiesData = [
   { name: 'React.js', category: 'Frontend' },
   { name: 'Next.js', category: 'Fullstack' },
-  { name: 'TypeScript', category: 'Language' },
   { name: 'Tailwind CSS', category: 'Styling' },
-  { name: 'Node.js', category: 'Runtime' },
-  { name: 'Python & AI', category: 'Automation' },
-  { name: 'React Native', category: 'Mobile' },
-  { name: 'Framer Motion', category: 'Motion' },
-  { name: 'GSAP', category: 'Animation' },
-  { name: 'Cloud & DevOps', category: 'Infrastructure' },
+  { name: 'Node.js', category: 'Backend Runtime' },
+  { name: 'Express.js', category: 'Backend Framework' },
+  { name: 'PHP', category: 'Backend' },
+  { name: '.NET', category: 'Enterprise' },
+  { name: 'Python', category: 'AI & Backend' },
+  { name: 'Java', category: 'Enterprise' },
+  { name: 'Android', category: 'Mobile' },
+  { name: 'Flutter', category: 'Cross-Platform' },
+  { name: 'MongoDB', category: 'NoSQL Database' },
+  { name: 'MySQL / SQL', category: 'Relational DB' },
+  { name: 'REST API', category: 'Integration' },
+  { name: 'Cloud & DevOps', category: 'Deployment' },
 ]
 
 // Clearly marked editable placeholder statistics
