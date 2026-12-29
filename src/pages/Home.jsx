@@ -21,6 +21,7 @@ import {
 } from '../data/homeData'
 import { servicesData } from '../data/servicesData'
 import { portfolioProjects } from '../data/portfolioData'
+import { foundersData } from '../data/teamData'
 
 export default function Home() {
   const [previewProject, setPreviewProject] = useState(null)
@@ -131,7 +132,7 @@ export default function Home() {
 
           <div className="mt-10 text-center">
             <Button to="/services" variant="secondary">
-              <span>View All 8 Services</span>
+              <span>View All 10 Services</span>
               <ArrowRight className="w-4 h-4" />
             </Button>
           </div>
@@ -295,7 +296,61 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. FINAL CONTACT CTA */}
+      {/* 9. MEET THE PEOPLE BEHIND ARYNEX */}
+      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto">
+          <SectionHeader
+            eyebrow="Leadership"
+            title="Meet the People Behind ARYNEX"
+            description="Get to know the founders guiding ARYNEX Technologies toward building reliable software products and meaningful digital experiences."
+          />
+
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {foundersData.map((founder, idx) => (
+              <motion.div
+                key={founder.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="glass-card glass-card-hover rounded-2xl p-6 sm:p-7 flex items-start gap-5"
+              >
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 via-blue-500/20 to-purple-500/20 border border-cyan-400/35 flex items-center justify-center shrink-0 overflow-hidden">
+                  {founder.photoUrl ? (
+                    <img
+                      src={founder.photoUrl}
+                      alt={founder.fullName}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  ) : (
+                    <span className="text-lg font-bold brand-gradient-text">
+                      {founder.initials}
+                    </span>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
+                    {founder.designation}
+                  </span>
+                  <h3 className="text-xl font-bold text-white mt-1">{founder.fullName}</h3>
+                  <p className="text-sm text-slate-400 mt-2 leading-relaxed line-clamp-3">
+                    {founder.bio}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Button to="/about#founders" variant="secondary">
+              <span>Meet Our Founders</span>
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. FINAL CONTACT CTA */}
       <FinalCtaBanner />
 
       {/* Demo Project Preview Modal */}

@@ -1,66 +1,34 @@
+import aryanJhaPhoto from '../assets/founders/aryan-jha.jpg'
+
 // ============================================================================
-// TEAM & FOUNDERS DATA (EDITABLE PLACEHOLDERS)
-// Replace placeholder names, biographies, portrait images, and social links
-// with the official details of ARYNEX TECHNOLOGIES' two Co-Founders.
+// FOUNDERS DATA (Single Source of Truth)
+// Replace photoUrl, bio, and linkedin placeholders when officially approved.
 // ============================================================================
+
+export const foundersSectionData = {
+  heading: 'Meet Our Founders',
+  subheading: 'The People Behind the Vision',
+  description:
+    'ARYNEX Technologies is driven by a vision to build innovative technology solutions that simplify businesses and create meaningful digital experiences. Meet the founders working behind this vision.',
+}
 
 export const foundersData = [
   {
-    id: 'co-founder-1',
-    slotLabel: 'Co-Founder 01 — Placeholder',
-    fullName: '[Co-Founder 1 Full Name]',
-    designation: 'Co-Founder',
-    bio: '[Placeholder Biography: Add Co-Founder 1 background, technical or strategic leadership focus, key areas of expertise, and vision for ARYNEX TECHNOLOGIES. Easily editable in src/data/teamData.js.]',
-    focusAreas: ['Engineering & Architecture', 'Product Strategy', 'Placeholder Focus'],
-    photoUrl: '', // Leave empty to render the clearly marked portrait placeholder, or import/set an image path
-    photoPlaceholderText: 'Founder 1 Portrait Placeholder\nRecommended: 4:5 High-Res Photo',
-    socials: {
-      linkedin: 'https://linkedin.com',
-      twitter: 'https://x.com',
-      github: 'https://github.com',
-    },
+    id: 'aryan-jha',
+    initials: 'AJ',
+    fullName: 'Aryan Jha',
+    designation: 'Founder & CEO',
+    bio: '[ADD APPROVED FOUNDER BIO]',
+    photoUrl: aryanJhaPhoto,
+    linkedin: 'https://www.linkedin.com/in/aryan-jha-42133436b/',
   },
   {
-    id: 'co-founder-2',
-    slotLabel: 'Co-Founder 02 — Placeholder',
-    fullName: '[Co-Founder 2 Full Name]',
-    designation: 'Co-Founder',
-    bio: '[Placeholder Biography: Add Co-Founder 2 background, design or operational leadership focus, industry experience, and role in driving client success at ARYNEX TECHNOLOGIES. Easily editable in src/data/teamData.js.]',
-    focusAreas: ['Design & Experience', 'Client Partnerships', 'Placeholder Focus'],
-    photoUrl: '', // Leave empty to render the clearly marked portrait placeholder, or import/set an image path
-    photoPlaceholderText: 'Founder 2 Portrait Placeholder\nRecommended: 4:5 High-Res Photo',
-    socials: {
-      linkedin: 'https://linkedin.com',
-      twitter: 'https://x.com',
-      github: 'https://github.com',
-    },
+    id: 'ayush-tiwari',
+    initials: 'AT',
+    fullName: 'Ayush Tiwari',
+    designation: 'Co-Founder & CTO',
+    bio: '[ADD APPROVED CO-FOUNDER BIO]',
+    photoUrl: '', // Add Ayush Tiwari's approved profile photo URL or imported asset here
+    linkedin: '', // Add Ayush Tiwari's approved LinkedIn URL here
   },
 ]
-
-export const teamCultureData = {
-  heading: 'Leadership & Engineering Culture',
-  subheading:
-    'Built on ownership, technical rigor, and collaborative problem-solving.',
-  description:
-    'At ARYNEX TECHNOLOGIES, our leadership philosophy centers on transparency, craftsmanship, and continuous learning. Every engagement combines thoughtful UI/UX design with disciplined engineering.',
-  pillars: [
-    {
-      title: 'Craftsmanship First',
-      description:
-        'We sweat the details—from clean component architecture to responsive micro-interactions.',
-      iconName: 'Sparkles',
-    },
-    {
-      title: 'Transparent Collaboration',
-      description:
-        'Clear milestones, open communication, and shared ownership from discovery to launch.',
-      iconName: 'Users',
-    },
-    {
-      title: 'Future-Ready Mindset',
-      description:
-        'We adopt proven modern tooling and AI workflows that create lasting competitive value.',
-      iconName: 'Cpu',
-    },
-  ],
-}

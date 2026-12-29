@@ -9,18 +9,17 @@ export const siteConfig = {
     { label: 'About', path: '/about' },
     { label: 'Services', path: '/services' },
     { label: 'Portfolio', path: '/portfolio' },
-    { label: 'Our Team', path: '/team' },
     { label: 'Contact', path: '/contact' },
   ],
   contact: {
-    email: 'contact@arynex.example.com', // Placeholder - replace with official email
-    phone: '+1 (555) 019-2834', // Placeholder - replace with official phone
-    whatsappNumber: '15550192834', // Placeholder - replace with WhatsApp number (digits only)
-    address: 'Suite 400, Innovation Tech Park, [City, State, Country Placeholder]',
-    workingHours: 'Mon – Fri: 9:00 AM – 6:00 PM',
+    email: 'arynex.contact@gmail.com',
+    phone: '+91 93044 85279',
+    whatsappNumber: '919304485279',
+    address: 'Remote-First Software Company | India',
+    workingHours: 'Mon – Fri: 9:00 AM – 6:00 PM IST',
   },
   socials: {
-    linkedin: 'https://linkedin.com',
+    linkedin: 'https://www.linkedin.com/company/arynex-tech/',
     github: 'https://github.com',
     twitter: 'https://x.com',
     instagram: 'https://instagram.com',

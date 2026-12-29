@@ -1,11 +1,11 @@
 import { AnimatePresence } from 'framer-motion'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
 import Home from '../pages/Home'
 import About from '../pages/About'
 import Services from '../pages/Services'
+import ServiceDetail from '../pages/ServiceDetail'
 import Portfolio from '../pages/Portfolio'
-import Team from '../pages/Team'
 import Contact from '../pages/Contact'
 
 export default function AppRoutes() {
@@ -18,8 +18,9 @@ export default function AppRoutes() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/:id" element={<ServiceDetail />} />
           <Route path="/portfolio" element={<Portfolio />} />
-          <Route path="/team" element={<Team />} />
+          <Route path="/team" element={<Navigate to="/about#founders" replace />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Home />} />
         </Route>

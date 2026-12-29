@@ -6,9 +6,8 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Send,
 } from 'lucide-react'
-import { GithubIcon, LinkedinIcon, TwitterIcon } from '../components/SocialIcons'
+import { InstagramIcon, LinkedinIcon } from '../components/SocialIcons'
 import PageTransition from '../components/PageTransition'
 import SectionHeader from '../components/SectionHeader'
 import Button from '../components/Button'
@@ -28,6 +27,7 @@ export default function Contact() {
   })
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const [whatsappUrl, setWhatsappUrl] = useState('')
 
   useEffect(() => {
     if (preselectedService) {
@@ -43,7 +43,9 @@ export default function Contact() {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = 'Please enter a valid email address.'
     }
-    if (formData.phone.trim() && !/^[+\d\s()-]{7,20}$/.test(formData.phone)) {
+    if (!formData.phone.trim()) {
+      newErrors.phone = 'Please enter your phone number.'
+    } else if (!/^[+\d\s()-]{7,20}$/.test(formData.phone)) {
       newErrors.phone = 'Please enter a valid phone number.'
     }
     if (!formData.service) newErrors.service = 'Please select a service of interest.'
@@ -61,7 +63,27 @@ export default function Contact() {
       return
     }
     setErrors({})
+
+    const messageLines = [
+      `Hello ARYNEX Technologies!`,
+      ``,
+      `*New Project Inquiry*`,
+      `*Name:* ${formData.name.trim()}`,
+      `*Email:* ${formData.email.trim()}`,
+      `*Phone:* ${formData.phone.trim()}`,
+      `*Service:* ${formData.service}`,
+      ``,
+      `*Project Details:*`,
+      formData.message.trim(),
+    ].filter(Boolean)
+
+    const url = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(
+      messageLines.join('\n')
+    )}`
+
+    setWhatsappUrl(url)
     setSubmitted(true)
+    window.open(url, '_blank', 'noopener,noreferrer')
   }
 
   const handleChange = (field, value) => {
@@ -80,7 +102,7 @@ export default function Contact() {
           <SectionHeader
             eyebrow="Get In Touch"
             title="Let's Build Something Extraordinary"
-            description="Have a project in mind or want to explore how ARYNEX TECHNOLOGIES can help? Reach out using the form or direct contact placeholders below."
+            description="Have a project in mind or want to explore how ARYNEX TECHNOLOGIES can help? Reach out using the form or direct contact details below."
           />
         </div>
       </section>
@@ -92,29 +114,39 @@ export default function Contact() {
           <div className="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 lg:p-10">
             <h2 className="text-2xl font-bold text-white mb-2">Project Inquiry Form</h2>
             <p className="text-sm text-slate-400 mb-6">
-              Frontend demo form with client-side validation (no backend connected).
+              Fill out the form below to send your project details directly to our WhatsApp.
             </p>
 
             {submitted ? (
-              <div className="rounded-2xl bg-cyan-500/10 border border-cyan-400/30 p-6 sm:p-8 text-center space-y-4">
-                <div className="w-14 h-14 rounded-full bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center mx-auto text-cyan-300">
+              <div className="rounded-2xl bg-emerald-500/10 border border-emerald-400/30 p-6 sm:p-8 text-center space-y-4">
+                <div className="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center mx-auto text-emerald-300">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
                 <h3 className="text-xl font-bold text-white">
-                  Demo Submission Confirmed
+                  Inquiry Ready on WhatsApp
                 </h3>
                 <p className="text-sm sm:text-base text-slate-300 max-w-md mx-auto leading-relaxed">
                   Thank you, <span className="font-semibold text-white">{formData.name}</span>.
                   Your inquiry for <span className="text-cyan-300">{formData.service}</span> has
-                  been validated locally. Because this is a frontend-only website, no message was
-                  transmitted to a server.
+                  been opened in WhatsApp. If it didn&apos;t open automatically, click the button
+                  below.
                 </p>
-                <div className="pt-2">
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/30 font-semibold text-sm transition-all"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Open WhatsApp Again</span>
+                  </a>
                   <Button
                     variant="secondary"
                     size="sm"
                     onClick={() => {
                       setSubmitted(false)
+                      setWhatsappUrl('')
                       setFormData({
                         name: '',
                         email: '',
@@ -124,7 +156,7 @@ export default function Contact() {
                       })
                     }}
                   >
-                    Submit Another Demo Inquiry
+                    Submit Another Inquiry
                   </Button>
                 </div>
               </div>
@@ -165,14 +197,15 @@ export default function Contact() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label htmlFor="phone" className="block text-sm font-medium text-slate-200 mb-2">
-                      Phone Number (Optional)
+                      Phone Number *
                     </label>
                     <input
                       id="phone"
                       type="tel"
+                      required
                       value={formData.phone}
                       onChange={(e) => handleChange('phone', e.target.value)}
-                      placeholder="+1 (555) 000-0000"
+                      placeholder="+91 98765 43210"
                       className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
                     />
                     {errors.phone && <p className="mt-1.5 text-xs text-rose-400">{errors.phone}</p>}
@@ -219,8 +252,8 @@ export default function Contact() {
                 </div>
 
                 <Button type="submit" variant="primary" size="lg" className="w-full sm:w-auto">
-                  <Send className="w-4 h-4" />
-                  <span>Send Demo Inquiry</span>
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Send via WhatsApp</span>
                 </Button>
               </form>
             )}
@@ -232,7 +265,7 @@ export default function Contact() {
               <div>
                 <h2 className="text-xl font-bold text-white">Direct Contact Details</h2>
                 <p className="text-xs font-mono text-slate-400 mt-1">
-                  Placeholder details — update in src/data/siteConfig.js
+                  {siteConfig.contact.workingHours}
                 </p>
               </div>
 
@@ -242,10 +275,13 @@ export default function Contact() {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-mono uppercase text-slate-400">Email (Placeholder)</p>
-                    <p className="text-sm sm:text-base text-white font-medium">
+                    <p className="text-xs font-mono uppercase text-slate-400">Email</p>
+                    <a
+                      href={`mailto:${siteConfig.contact.email}`}
+                      className="text-sm sm:text-base text-white hover:text-cyan-300 font-medium transition-colors"
+                    >
                       {siteConfig.contact.email}
-                    </p>
+                    </a>
                   </div>
                 </div>
 
@@ -254,10 +290,13 @@ export default function Contact() {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-mono uppercase text-slate-400">Phone (Placeholder)</p>
-                    <p className="text-sm sm:text-base text-white font-medium">
+                    <p className="text-xs font-mono uppercase text-slate-400">Phone</p>
+                    <a
+                      href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`}
+                      className="text-sm sm:text-base text-white hover:text-cyan-300 font-medium transition-colors"
+                    >
                       {siteConfig.contact.phone}
-                    </p>
+                    </a>
                   </div>
                 </div>
 
@@ -266,9 +305,7 @@ export default function Contact() {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-mono uppercase text-slate-400">
-                      Office Address (Placeholder)
-                    </p>
+                    <p className="text-xs font-mono uppercase text-slate-400">Location</p>
                     <p className="text-sm text-slate-300 leading-relaxed">
                       {siteConfig.contact.address}
                     </p>
@@ -276,17 +313,26 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* WhatsApp & Socials */}
+              {/* WhatsApp, Email & Socials */}
               <div className="pt-4 border-t border-slate-800/80 space-y-4">
-                <a
-                  href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 hover:bg-emerald-500/25 font-semibold text-sm transition-all"
-                >
-                  <MessageCircle className="w-5 h-5" />
-                  <span>Chat on WhatsApp (Placeholder)</span>
-                </a>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <a
+                    href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 hover:bg-emerald-500/25 font-semibold text-sm transition-all"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>WhatsApp</span>
+                  </a>
+                  <a
+                    href={`mailto:${siteConfig.contact.email}`}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 hover:bg-cyan-500/25 font-semibold text-sm transition-all"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Email Us</span>
+                  </a>
+                </div>
 
                 <div className="flex items-center gap-3">
                   <a
@@ -300,39 +346,24 @@ export default function Contact() {
                     <span>LinkedIn</span>
                   </a>
                   <a
-                    href={siteConfig.socials.github}
+                    href={siteConfig.socials.instagram}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label="GitHub"
+                    aria-label="Instagram"
                     className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-cyan-300 hover:border-cyan-400/40 text-xs font-medium transition-colors"
                   >
-                    <GithubIcon className="w-4 h-4" />
-                    <span>GitHub</span>
+                    <InstagramIcon className="w-4 h-4" />
+                    <span>Instagram</span>
                   </a>
                   <a
-                    href={siteConfig.socials.twitter}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Twitter"
+                    href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`}
+                    aria-label="Call"
                     className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-cyan-300 hover:border-cyan-400/40 text-xs font-medium transition-colors"
                   >
-                    <TwitterIcon className="w-4 h-4" />
-                    <span>X / Twitter</span>
+                    <Phone className="w-4 h-4" />
+                    <span>Call</span>
                   </a>
                 </div>
-              </div>
-            </div>
-
-            {/* Google Maps Placeholder */}
-            <div className="glass-card rounded-3xl p-6 text-center bg-tech-grid relative overflow-hidden">
-              <div className="py-8 space-y-2">
-                <MapPin className="w-8 h-8 text-cyan-400 mx-auto" />
-                <h3 className="text-base font-semibold text-white">
-                  Google Maps Location Placeholder
-                </h3>
-                <p className="text-xs text-slate-400 max-w-xs mx-auto">
-                  Embed your official Google Maps iframe here once the office address is finalized.
-                </p>
               </div>
             </div>
           </div>

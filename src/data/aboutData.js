@@ -1,83 +1,52 @@
 export const aboutData = {
   intro: {
-    eyebrow: 'About ARYNEX TECHNOLOGIES',
-    title: 'Engineering Digital Foundations for Ambitious Organizations',
+    eyebrow: 'About Us',
+    title: 'About ARYNEX Technologies',
     description:
-      'ARYNEX TECHNOLOGIES is a technology and software development company focused on crafting high-impact digital experiences. We combine modern engineering, thoughtful UI/UX design, and practical automation to help businesses thrive in a rapidly evolving digital landscape.',
-  },
-  story: {
-    title: 'Our Story',
-    paragraphs: [
-      'ARYNEX TECHNOLOGIES was founded with a clear conviction: great software should be both technically sound and visually inspiring. Too often, businesses are forced to choose between rigid templates and over-complicated systems.',
-      'Our two co-founders came together to bridge that gap—building a nimble, quality-driven technology studio where modern engineering practices, futuristic design sensibilities, and client-centric collaboration work hand in hand.',
-    ],
+      'ARYNEX Technologies is an India-based technology company focused on building innovative software products, developing custom software solutions and helping businesses transform their operations digitally.',
+    subDescription:
+      'We aim to simplify business processes through modern technology, user-friendly software and reliable digital solutions.',
   },
   mission: {
     title: 'Our Mission',
     description:
-      'To empower businesses with reliable, scalable, and beautifully engineered digital products that solve real operational challenges and create memorable user experiences.',
+      'To develop innovative, reliable and user-friendly technology solutions that simplify business operations and help businesses grow.',
   },
   vision: {
     title: 'Our Vision',
     description:
-      'To become a trusted global technology partner recognized for engineering excellence, forward-looking design, and impactful digital transformation.',
+      'To become a trusted technology company by building valuable software products and helping businesses achieve digital growth.',
   },
   coreValues: [
     {
-      title: 'Engineering Integrity',
+      title: 'Innovation',
       description:
-        'We write clean, maintainable, and well-structured code built for long-term reliability rather than shortcuts.',
+        'Exploring modern ideas and practical technology to build forward-looking solutions.',
+      iconName: 'Sparkles',
+    },
+    {
+      title: 'Quality',
+      description:
+        'Focusing on clean engineering, reliability, and polished user experiences in every project.',
       iconName: 'ShieldCheck',
     },
     {
-      title: 'User-Centric Craft',
+      title: 'Transparency',
       description:
-        'Every interface is designed around real human workflows, clarity, accessibility, and responsiveness.',
+        'Maintaining honest communication, clear expectations, and open collaboration.',
       iconName: 'Compass',
     },
     {
-      title: 'Continuous Innovation',
+      title: 'Customer Satisfaction',
       description:
-        'We stay ahead of modern web, mobile, and AI advancements to bring practical, future-ready solutions to our clients.',
-      iconName: 'Cpu',
-    },
-    {
-      title: 'Transparent Partnership',
-      description:
-        'Honest timelines, clear communication, and shared accountability at every stage of the product lifecycle.',
+        'Designing and building software centered around real business needs and usability.',
       iconName: 'Handshake',
     },
-  ],
-  approach: [
     {
-      step: '01',
-      title: 'Discover & Strategize',
+      title: 'Continuous Learning',
       description:
-        'We align on business objectives, user needs, technical constraints, and measurable success criteria.',
+        'Continuously improving our skills, processes, and technology practices to deliver better results.',
+      iconName: 'Cpu',
     },
-    {
-      step: '02',
-      title: 'Architect & Design',
-      description:
-        'We craft interactive wireframes, visual design systems, and scalable frontend/software architectures.',
-    },
-    {
-      step: '03',
-      title: 'Engineer & Iterate',
-      description:
-        'We build in focused sprints with clean code reviews, responsive testing, and smooth motion polish.',
-    },
-    {
-      step: '04',
-      title: 'Launch & Evolve',
-      description:
-        'We ensure a smooth rollout, optimize performance, and support continuous iteration as your needs grow.',
-    },
-  ],
-  goals: [
-    'Deliver consistently high-quality web, mobile, and custom software solutions.',
-    'Expand our capabilities in practical AI workflow automation and intelligent interfaces.',
-    'Build enduring, transparent relationships with clients across diverse industries.',
-    'Foster a culture of continuous technical learning and design excellence.',
   ],
 }

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Mail, MapPin, Phone } from 'lucide-react'
-import { GithubIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from './SocialIcons'
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { InstagramIcon, LinkedinIcon } from './SocialIcons'
 import logoImg from '../assets/arynex-logo.png'
 import { siteConfig } from '../data/siteConfig'
 import { servicesData } from '../data/servicesData'
@@ -33,24 +33,6 @@ export default function Footer() {
                 <LinkedinIcon className="w-4 h-4" />
               </a>
               <a
-                href={siteConfig.socials.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 hover:border-cyan-400/40 transition-colors"
-              >
-                <GithubIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={siteConfig.socials.twitter}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="X / Twitter"
-                className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 hover:border-cyan-400/40 transition-colors"
-              >
-                <TwitterIcon className="w-4 h-4" />
-              </a>
-              <a
                 href={siteConfig.socials.instagram}
                 target="_blank"
                 rel="noreferrer"
@@ -58,6 +40,22 @@ export default function Footer() {
                 className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 hover:border-cyan-400/40 transition-colors"
               >
                 <InstagramIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp"
+                className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-emerald-300 hover:border-emerald-400/40 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+              </a>
+              <a
+                href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`}
+                aria-label="Call"
+                className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 hover:border-cyan-400/40 transition-colors"
+              >
+                <Phone className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -108,11 +106,21 @@ export default function Footer() {
             <ul className="space-y-3.5 text-sm text-slate-400">
               <li className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                <span>{siteConfig.contact.email}</span>
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="hover:text-cyan-300 transition-colors"
+                >
+                  {siteConfig.contact.email}
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                <span>{siteConfig.contact.phone}</span>
+                <a
+                  href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`}
+                  className="hover:text-cyan-300 transition-colors"
+                >
+                  {siteConfig.contact.phone}
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
