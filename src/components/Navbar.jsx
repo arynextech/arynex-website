@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Menu, X } from 'lucide-react'
-import logoImg from '../assets/arynex-logo.jpg'
+import logoImg from '../assets/arynex-logo.png'
 import { siteConfig } from '../data/siteConfig'
 import Button from './Button'
 
@@ -37,13 +37,13 @@ export default function Navbar() {
         {/* Official Company Logo */}
         <Link
           to="/"
-          className="flex items-center shrink-0 rounded-xl overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
           aria-label="ARYNEX TECHNOLOGIES Home"
         >
           <img
             src={logoImg}
             alt="ARYNEX TECHNOLOGIES Logo"
-            className="h-11 sm:h-12 w-auto object-contain rounded-lg"
+            className="h-10 sm:h-11 w-auto object-contain transition-transform duration-200 hover:scale-[1.02]"
           />
         </Link>
 

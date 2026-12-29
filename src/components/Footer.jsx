@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { GithubIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from './SocialIcons'
-import logoImg from '../assets/arynex-logo.jpg'
+import logoImg from '../assets/arynex-logo.png'
 import { siteConfig } from '../data/siteConfig'
 import { servicesData } from '../data/servicesData'
 
@@ -12,11 +12,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
           {/* Brand Column */}
           <div className="space-y-4">
-            <Link to="/" className="inline-block rounded-xl overflow-hidden">
+            <Link to="/" className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg">
               <img
                 src={logoImg}
                 alt="ARYNEX TECHNOLOGIES Logo"
-                className="h-12 w-auto object-contain rounded-lg"
+                className="h-11 sm:h-12 w-auto object-contain"
               />
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed">
