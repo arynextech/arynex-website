@@ -1,13 +1,11 @@
-import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, CheckCircle2, Quote, Sparkles, X } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Layers, Quote, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import PageTransition from '../components/PageTransition'
 import Button from '../components/Button'
 import HeroVisual from '../components/HeroVisual'
 import SectionHeader from '../components/SectionHeader'
 import ServiceCard from '../components/ServiceCard'
-import ProjectCard from '../components/ProjectCard'
 import IconResolver from '../components/IconResolver'
 import AnimatedCounter from '../components/AnimatedCounter'
 import FinalCtaBanner from '../components/FinalCtaBanner'
@@ -20,12 +18,10 @@ import {
   whyChooseUsData,
 } from '../data/homeData'
 import { servicesData } from '../data/servicesData'
-import { portfolioProjects } from '../data/portfolioData'
+import { clientProjects, flagshipProduct } from '../data/workData'
 import { foundersData } from '../data/teamData'
 
 export default function Home() {
-  const [previewProject, setPreviewProject] = useState(null)
-
   return (
     <PageTransition>
       {/* 1. HERO SECTION */}
@@ -198,29 +194,99 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. FEATURED PROJECTS */}
+      {/* 6. OUR PRODUCT & WORK */}
       <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60 bg-[#070b16]/60">
         <div className="max-w-7xl mx-auto">
           <SectionHeader
-            eyebrow="Demo Showcase"
-            title="Featured Projects"
-            description="Illustrative demo concepts highlighting our interface engineering, SaaS dashboards, and automation capabilities."
+            eyebrow="Our Work"
+            title="Products & Client Projects"
+            description="Discover our flagship restaurant software product alongside client project slots ready to showcase real builds."
           />
 
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {portfolioProjects.slice(0, 3).map((project, idx) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={idx}
-                onPreview={setPreviewProject}
-              />
-            ))}
+          <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Flagship Product Highlight */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45 }}
+              className="lg:col-span-5 glass-card glass-card-hover rounded-2xl p-6 sm:p-7 border border-cyan-400/25 flex flex-col justify-between"
+            >
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase bg-cyan-500/10 text-cyan-300 border border-cyan-400/25">
+                  <Sparkles className="w-3 h-3" />
+                  {flagshipProduct.badge}
+                </span>
+                <h3 className="mt-4 text-2xl font-bold text-white">{flagshipProduct.name}</h3>
+                <p className="text-xs font-mono text-purple-300 mt-1">
+                  {flagshipProduct.category}
+                </p>
+                <p className="mt-3 text-sm text-slate-300 leading-relaxed">
+                  {flagshipProduct.description}
+                </p>
+                <ul className="mt-4 space-y-1.5">
+                  {flagshipProduct.features.slice(0, 4).map((f) => (
+                    <li key={f} className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
+                      <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-6 pt-4 border-t border-slate-800/70">
+                <Link
+                  to="/work"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200 transition-colors"
+                >
+                  <span>Explore Product</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </motion.div>
+
+            {/* Client Projects Preview */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {clientProjects.slice(0, 2).map((project, idx) => (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  className="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-purple-500/15 text-purple-200 border border-purple-400/25">
+                        {project.clientLabel}
+                      </span>
+                      <Layers className="w-4 h-4 text-cyan-400" />
+                    </div>
+                    <h3 className="text-lg font-bold text-white leading-snug">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-400 leading-relaxed">
+                      {project.description}
+                    </p>
+                  </div>
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-900 text-cyan-300 border border-slate-800"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
 
           <div className="mt-10 text-center">
-            <Button to="/portfolio" variant="secondary">
-              <span>Explore Full Portfolio</span>
+            <Button to="/work" variant="secondary">
+              <span>Explore Our Work &amp; Product</span>
               <ArrowRight className="w-4 h-4" />
             </Button>
           </div>
@@ -352,64 +418,6 @@ export default function Home() {
 
       {/* 10. FINAL CONTACT CTA */}
       <FinalCtaBanner />
-
-      {/* Demo Project Preview Modal */}
-      {previewProject && (
-        <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={previewProject.name}
-        >
-          <div className="glass-card brand-border-glow rounded-3xl max-w-xl w-full p-6 sm:p-8 relative">
-            <button
-              type="button"
-              onClick={() => setPreviewProject(null)}
-              className="absolute top-5 right-5 p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
-              aria-label="Close preview"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            <span className="px-3 py-1 rounded-full text-xs font-mono bg-purple-500/20 text-purple-200 border border-purple-400/30">
-              Demo Concept Preview
-            </span>
-            <h3 className="mt-4 text-2xl font-bold text-white">{previewProject.name}</h3>
-            <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-              {previewProject.previewSummary}
-            </p>
-
-            <ul className="mt-5 space-y-2">
-              {previewProject.highlights.map((h) => (
-                <li key={h} className="flex items-center gap-2 text-sm text-slate-300">
-                  <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
-                  <span>{h}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {previewProject.technologies.map((t) => (
-                <span
-                  key={t}
-                  className="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900 text-cyan-300 border border-slate-700"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-
-            <div className="mt-7 flex justify-end gap-3">
-              <Button variant="secondary" size="sm" onClick={() => setPreviewProject(null)}>
-                Close
-              </Button>
-              <Button to="/contact" size="sm" variant="primary">
-                Discuss Similar Project
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
     </PageTransition>
   )
 }

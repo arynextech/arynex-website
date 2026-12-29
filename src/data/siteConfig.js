@@ -8,7 +8,7 @@ export const siteConfig = {
     { label: 'Home', path: '/' },
     { label: 'About', path: '/about' },
     { label: 'Services', path: '/services' },
-    { label: 'Portfolio', path: '/portfolio' },
+    { label: 'Our Work', path: '/work' },
     { label: 'Contact', path: '/contact' },
   ],
   contact: {
