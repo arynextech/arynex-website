@@ -63,7 +63,7 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="lg:col-span-5"
+            className="hidden lg:block lg:col-span-5"
           >
             <HeroVisual />
           </motion.div>

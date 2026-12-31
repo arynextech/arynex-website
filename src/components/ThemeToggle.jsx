@@ -4,10 +4,10 @@ import { Moon, Sun } from 'lucide-react'
 const STORAGE_KEY = 'arynex-theme'
 
 function getInitialTheme() {
-  if (typeof window === 'undefined') return 'dark'
+  if (typeof window === 'undefined') return 'light'
   const saved = window.localStorage.getItem(STORAGE_KEY)
   if (saved === 'light' || saved === 'dark') return saved
-  return 'dark'
+  return 'light'
 }
 
 export default function ThemeToggle() {
