@@ -2,7 +2,10 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
+  Clock,
+  Dumbbell,
   ExternalLink,
   Layers,
   Receipt,
@@ -14,7 +17,7 @@ import SectionHeader from '../components/SectionHeader'
 import Button from '../components/Button'
 import FinalCtaBanner from '../components/FinalCtaBanner'
 import IconResolver from '../components/IconResolver'
-import { clientProjects, flagshipProduct } from '../data/workData'
+import { clientProjects, flagshipProduct, upcomingProducts } from '../data/workData'
 import { servicesData } from '../data/servicesData'
 
 function RestoDashboardMockup() {
@@ -41,11 +44,10 @@ function RestoDashboardMockup() {
             {['All', 'Starters', 'Main Course', 'Beverages'].map((cat, idx) => (
               <span
                 key={cat}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium ${
-                  idx === 0
-                    ? 'brand-gradient-bg text-white'
-                    : 'bg-slate-900/90 text-slate-400 border border-slate-800'
-                }`}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium ${idx === 0
+                  ? 'brand-gradient-bg text-white'
+                  : 'bg-slate-900/90 text-slate-400 border border-slate-800'
+                  }`}
               >
                 {cat}
               </span>
@@ -191,6 +193,68 @@ export default function OurWork() {
           >
             <RestoDashboardMockup />
           </motion.div>
+        </div>
+
+        {/* Upcoming Products — Coming Soon */}
+        <div className="max-w-7xl mx-auto mt-14 pt-10 border-t border-slate-800/70">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-purple-300 mb-5">
+            <Clock className="w-4 h-4" />
+            <span>Upcoming Products</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {upcomingProducts.map((product, idx) => {
+              const Icon = product.iconName === 'BookOpen' ? BookOpen : Dumbbell
+              return (
+                <motion.article
+                  key={product.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: idx * 0.08 }}
+                  className="glass-card glass-card-hover rounded-2xl p-6 border border-purple-400/20 hover:border-cyan-400/35 flex flex-col justify-between gap-5"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 via-blue-500/20 to-purple-500/20 border border-purple-400/30 flex items-center justify-center text-cyan-300">
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-amber-500/10 text-amber-300 border border-amber-400/30">
+                        <Clock className="w-3 h-3" />
+                        {product.badge}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-white">
+                        {product.name}
+                      </h3>
+                      <p className="text-xs font-mono text-purple-300 mt-1">
+                        {product.category}
+                      </p>
+                    </div>
+
+                    <p className="text-sm text-slate-400 leading-relaxed">
+                      {product.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-slate-800/70 flex items-center justify-between">
+                    <span className="text-xs font-mono text-slate-500">
+                      In Development
+                    </span>
+                    <Link
+                      to={`/contact?service=${encodeURIComponent('Software Products')}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 hover:text-cyan-200 transition-colors"
+                    >
+                      <span>Notify Me</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </motion.article>
+              )
+            })}
+          </div>
         </div>
       </section>
 

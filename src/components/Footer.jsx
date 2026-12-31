@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { InstagramIcon, LinkedinIcon } from './SocialIcons'
-import logoImg from '../assets/arynex-logo.png'
+import logoDarkImg from '../assets/arynex-logo.png'
+import logoLightImg from '../assets/arynex-logo-light.png'
 import { siteConfig } from '../data/siteConfig'
 import { servicesData } from '../data/servicesData'
 
@@ -14,9 +15,14 @@ export default function Footer() {
           <div className="space-y-4">
             <Link to="/" className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg">
               <img
-                src={logoImg}
+                src={logoDarkImg}
                 alt="ARYNEX TECHNOLOGIES Logo"
-                className="h-11 sm:h-12 w-auto object-contain"
+                className="logo-dark h-11 sm:h-12 w-auto object-contain"
+              />
+              <img
+                src={logoLightImg}
+                alt="ARYNEX TECHNOLOGIES Logo"
+                className="logo-light h-11 sm:h-12 w-auto object-contain"
               />
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed">

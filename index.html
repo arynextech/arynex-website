@@ -9,6 +9,17 @@
       content="ARYNEX TECHNOLOGIES — Engineering Digital Experiences. Building What's Next. Custom software, web & mobile applications, AI automation, and digital transformation."
     />
     <title>ARYNEX TECHNOLOGIES | Engineering Digital Experiences</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('arynex-theme');
+          if (t === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

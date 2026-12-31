@@ -23,6 +23,27 @@ export const flagshipProduct = {
   demoCtaLabel: 'Request Demo',
 }
 
+export const upcomingProducts = [
+  {
+    id: 'arynex-library',
+    name: 'ARYNEX Library',
+    category: 'Library Management System',
+    badge: 'Coming Soon',
+    iconName: 'BookOpen',
+    description:
+      'A smart library management system designed to simplify book tracking, member records, and day-to-day library operations.',
+  },
+  {
+    id: 'arynex-gym',
+    name: 'ARYNEX Gym',
+    category: 'Gym Management System',
+    badge: 'Coming Soon',
+    iconName: 'Dumbbell',
+    description:
+      'A modern gym management system built to manage memberships, renewals, attendance, and everyday fitness center operations.',
+  },
+]
+
 // Editable Client Projects — replace with real client projects when ready
 export const clientProjects = [
   {
